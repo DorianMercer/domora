@@ -1,0 +1,20 @@
+'use strict';
+
+// Repository for `units`.
+function create(store, data) {
+  return store.insert('units', {
+    property_id: data.property_id,
+    label: data.label,
+    beds: data.beds,
+    baths: data.baths,
+    market_rent_cents: data.market_rent_cents,
+    status: data.status,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('units', id);
+}
+
+module.exports = { create, get };
