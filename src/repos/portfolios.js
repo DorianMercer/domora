@@ -18,4 +18,8 @@ function list(store) {
   return store.all('portfolios');
 }
 
-module.exports = { create, get, list };
+function byOrg(store, orgId) {
+  return store.find('portfolios', (p) => p.org_id === orgId);
+}
+
+module.exports = { create, get, list, byOrg };
