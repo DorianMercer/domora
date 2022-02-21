@@ -25,4 +25,8 @@ function byPortfolio(store, portfolioId) {
   return store.find('properties', (p) => p.portfolio_id === portfolioId);
 }
 
-module.exports = { create, get, list, byPortfolio };
+function update(store, id, patch) {
+  return store.update('properties', id, patch);
+}
+
+module.exports = { create, get, list, byPortfolio, update };
