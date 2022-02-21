@@ -21,4 +21,8 @@ function list(store) {
   return store.all('units');
 }
 
-module.exports = { create, get, list };
+function byProperty(store, propertyId) {
+  return store.find('units', (u) => u.property_id === propertyId);
+}
+
+module.exports = { create, get, list, byProperty };
