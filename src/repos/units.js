@@ -25,4 +25,8 @@ function byProperty(store, propertyId) {
   return store.find('units', (u) => u.property_id === propertyId);
 }
 
-module.exports = { create, get, list, byProperty };
+function update(store, id, patch) {
+  return store.update('units', id, patch);
+}
+
+module.exports = { create, get, list, byProperty, update };
