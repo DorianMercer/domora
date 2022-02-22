@@ -29,4 +29,8 @@ function update(store, id, patch) {
   return store.update('units', id, patch);
 }
 
-module.exports = { create, get, list, byProperty, update };
+function remove(store, id) {
+  return store.remove('units', id);
+}
+
+module.exports = { create, get, list, byProperty, update, remove };
