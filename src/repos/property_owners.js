@@ -1,0 +1,17 @@
+'use strict';
+
+// Repository for `property_owners`.
+function create(store, data) {
+  return store.insert('property_owners', {
+    property_id: data.property_id,
+    owner_id: data.owner_id,
+    share_pct: data.share_pct,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('property_owners', id);
+}
+
+module.exports = { create, get };
