@@ -17,4 +17,8 @@ function list(store) {
   return store.all('amenities');
 }
 
-module.exports = { create, get, list };
+function byOrg(store, orgId) {
+  return store.find('amenities', (a) => a.org_id === orgId);
+}
+
+module.exports = { create, get, list, byOrg };
