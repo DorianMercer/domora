@@ -14,4 +14,8 @@ function get(store, id) {
   return store.get('property_owners', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('property_owners');
+}
+
+module.exports = { create, get, list };
