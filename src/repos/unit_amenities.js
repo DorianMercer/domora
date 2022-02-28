@@ -21,4 +21,8 @@ function byUnit(store, unitId) {
   return store.find('unit_amenities', (x) => x.unit_id === unitId);
 }
 
-module.exports = { create, get, list, byUnit };
+function update(store, id, patch) {
+  return store.update('unit_amenities', id, patch);
+}
+
+module.exports = { create, get, list, byUnit, update };
