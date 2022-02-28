@@ -17,4 +17,8 @@ function list(store) {
   return store.all('unit_amenities');
 }
 
-module.exports = { create, get, list };
+function byUnit(store, unitId) {
+  return store.find('unit_amenities', (x) => x.unit_id === unitId);
+}
+
+module.exports = { create, get, list, byUnit };
