@@ -18,4 +18,8 @@ function list(store) {
   return store.all('property_owners');
 }
 
-module.exports = { create, get, list };
+function byProperty(store, propertyId) {
+  return store.find('property_owners', (x) => x.property_id === propertyId);
+}
+
+module.exports = { create, get, list, byProperty };
