@@ -25,4 +25,8 @@ function update(store, id, patch) {
   return store.update('amenities', id, patch);
 }
 
-module.exports = { create, get, list, byOrg, update };
+function remove(store, id) {
+  return store.remove('amenities', id);
+}
+
+module.exports = { create, get, list, byOrg, update, remove };
