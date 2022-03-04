@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('property_owners', id, patch);
 }
 
-module.exports = { create, get, list, byProperty, update };
+function remove(store, id) {
+  return store.remove('property_owners', id);
+}
+
+module.exports = { create, get, list, byProperty, update, remove };
