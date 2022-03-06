@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `applicants`.
+function create(store, data) {
+  return store.insert('applicants', {
+    org_id: data.org_id,
+    name: data.name,
+    email: data.email,
+    monthly_income_cents: data.monthly_income_cents,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('applicants', id);
+}
+
+module.exports = { create, get };
