@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `tenants`.
+function create(store, data) {
+  return store.insert('tenants', {
+    org_id: data.org_id,
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('tenants', id);
+}
+
+module.exports = { create, get };
