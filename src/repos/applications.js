@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('applications', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('applications');
+}
+
+module.exports = { create, get, list };
