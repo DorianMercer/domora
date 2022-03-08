@@ -1,0 +1,17 @@
+'use strict';
+
+// Repository for `screenings`.
+function create(store, data) {
+  return store.insert('screenings', {
+    application_id: data.application_id,
+    credit_score: data.credit_score,
+    decision: data.decision,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('screenings', id);
+}
+
+module.exports = { create, get };
