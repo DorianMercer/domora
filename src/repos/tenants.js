@@ -19,4 +19,8 @@ function list(store) {
   return store.all('tenants');
 }
 
-module.exports = { create, get, list };
+function byOrg(store, orgId) {
+  return store.find('tenants', (t) => t.org_id === orgId);
+}
+
+module.exports = { create, get, list, byOrg };
