@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('tenants', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('tenants');
+}
+
+module.exports = { create, get, list };
