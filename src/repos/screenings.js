@@ -18,4 +18,8 @@ function list(store) {
   return store.all('screenings');
 }
 
-module.exports = { create, get, list };
+function byApplication(store, applicationId) {
+  return store.find('screenings', (s) => s.application_id === applicationId);
+}
+
+module.exports = { create, get, list, byApplication };
