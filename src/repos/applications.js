@@ -23,4 +23,8 @@ function byUnit(store, unitId) {
   return store.find('applications', (a) => a.unit_id === unitId);
 }
 
-module.exports = { create, get, list, byUnit };
+function byApplicant(store, applicantId) {
+  return store.find('applications', (a) => a.applicant_id === applicantId);
+}
+
+module.exports = { create, get, list, byUnit, byApplicant };
