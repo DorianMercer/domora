@@ -22,4 +22,8 @@ function byApplication(store, applicationId) {
   return store.find('screenings', (s) => s.application_id === applicationId);
 }
 
-module.exports = { create, get, list, byApplication };
+function update(store, id, patch) {
+  return store.update('screenings', id, patch);
+}
+
+module.exports = { create, get, list, byApplication, update };
