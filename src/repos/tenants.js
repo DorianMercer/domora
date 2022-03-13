@@ -27,4 +27,8 @@ function byEmail(store, email) {
   return store.findOne('tenants', (t) => t.email === email);
 }
 
-module.exports = { create, get, list, byOrg, byEmail };
+function update(store, id, patch) {
+  return store.update('tenants', id, patch);
+}
+
+module.exports = { create, get, list, byOrg, byEmail, update };
