@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('screenings', id, patch);
 }
 
-module.exports = { create, get, list, byApplication, update };
+function remove(store, id) {
+  return store.remove('screenings', id);
+}
+
+module.exports = { create, get, list, byApplication, update, remove };
