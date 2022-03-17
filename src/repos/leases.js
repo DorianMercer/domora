@@ -1,0 +1,21 @@
+'use strict';
+
+// Repository for `leases`.
+function create(store, data) {
+  return store.insert('leases', {
+    unit_id: data.unit_id,
+    tenant_id: data.tenant_id,
+    starts_on: data.starts_on,
+    ends_on: data.ends_on,
+    rent_cents: data.rent_cents,
+    deposit_cents: data.deposit_cents,
+    status: data.status,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('leases', id);
+}
+
+module.exports = { create, get };
