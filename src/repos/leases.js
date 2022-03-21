@@ -18,4 +18,8 @@ function get(store, id) {
   return store.get('leases', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('leases');
+}
+
+module.exports = { create, get, list };
