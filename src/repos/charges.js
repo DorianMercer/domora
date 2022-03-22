@@ -20,4 +20,8 @@ function list(store) {
   return store.all('charges');
 }
 
-module.exports = { create, get, list };
+function byLease(store, leaseId) {
+  return store.find('charges', (c) => c.lease_id === leaseId).sort((a,b)=> a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : a.id - b.id);
+}
+
+module.exports = { create, get, list, byLease };
