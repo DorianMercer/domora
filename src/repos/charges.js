@@ -24,4 +24,8 @@ function byLease(store, leaseId) {
   return store.find('charges', (c) => c.lease_id === leaseId).sort((a,b)=> a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : a.id - b.id);
 }
 
-module.exports = { create, get, list, byLease };
+function update(store, id, patch) {
+  return store.update('charges', id, patch);
+}
+
+module.exports = { create, get, list, byLease, update };
