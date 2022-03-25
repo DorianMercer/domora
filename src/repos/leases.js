@@ -26,4 +26,8 @@ function byUnit(store, unitId) {
   return store.find('leases', (l) => l.unit_id === unitId);
 }
 
-module.exports = { create, get, list, byUnit };
+function byTenant(store, tenantId) {
+  return store.find('leases', (l) => l.tenant_id === tenantId);
+}
+
+module.exports = { create, get, list, byUnit, byTenant };
