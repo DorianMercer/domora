@@ -19,4 +19,8 @@ function list(store) {
   return store.all('payments');
 }
 
-module.exports = { create, get, list };
+function byLease(store, leaseId) {
+  return store.find('payments', (p) => p.lease_id === leaseId);
+}
+
+module.exports = { create, get, list, byLease };
