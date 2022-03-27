@@ -30,4 +30,8 @@ function byTenant(store, tenantId) {
   return store.find('leases', (l) => l.tenant_id === tenantId);
 }
 
-module.exports = { create, get, list, byUnit, byTenant };
+function update(store, id, patch) {
+  return store.update('leases', id, patch);
+}
+
+module.exports = { create, get, list, byUnit, byTenant, update };
