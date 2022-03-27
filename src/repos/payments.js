@@ -23,4 +23,8 @@ function byLease(store, leaseId) {
   return store.find('payments', (p) => p.lease_id === leaseId);
 }
 
-module.exports = { create, get, list, byLease };
+function update(store, id, patch) {
+  return store.update('payments', id, patch);
+}
+
+module.exports = { create, get, list, byLease, update };
