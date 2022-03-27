@@ -18,4 +18,8 @@ function list(store) {
   return store.all('payment_allocations');
 }
 
-module.exports = { create, get, list };
+function byPayment(store, paymentId) {
+  return store.find('payment_allocations', (a) => a.payment_id === paymentId);
+}
+
+module.exports = { create, get, list, byPayment };
