@@ -22,4 +22,8 @@ function byPayment(store, paymentId) {
   return store.find('payment_allocations', (a) => a.payment_id === paymentId);
 }
 
-module.exports = { create, get, list, byPayment };
+function update(store, id, patch) {
+  return store.update('payment_allocations', id, patch);
+}
+
+module.exports = { create, get, list, byPayment, update };
