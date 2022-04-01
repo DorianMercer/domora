@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('payment_allocations', id, patch);
 }
 
-module.exports = { create, get, list, byPayment, update };
+function remove(store, id) {
+  return store.remove('payment_allocations', id);
+}
+
+module.exports = { create, get, list, byPayment, update, remove };
