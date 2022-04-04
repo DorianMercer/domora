@@ -1,0 +1,17 @@
+'use strict';
+
+// Repository for `late_fees`.
+function create(store, data) {
+  return store.insert('late_fees', {
+    charge_id: data.charge_id,
+    amount_cents: data.amount_cents,
+    assessed_on: data.assessed_on,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('late_fees', id);
+}
+
+module.exports = { create, get };
