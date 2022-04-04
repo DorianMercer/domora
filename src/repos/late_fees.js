@@ -14,4 +14,8 @@ function get(store, id) {
   return store.get('late_fees', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('late_fees');
+}
+
+module.exports = { create, get, list };
