@@ -17,4 +17,8 @@ function get(store, id) {
   return store.get('maintenance_requests', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('maintenance_requests');
+}
+
+module.exports = { create, get, list };
