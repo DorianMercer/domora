@@ -18,4 +18,8 @@ function list(store) {
   return store.all('late_fees');
 }
 
-module.exports = { create, get, list };
+function byCharge(store, chargeId) {
+  return store.find('late_fees', (f) => f.charge_id === chargeId);
+}
+
+module.exports = { create, get, list, byCharge };
