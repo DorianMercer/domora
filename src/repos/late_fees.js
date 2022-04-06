@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('late_fees', id, patch);
 }
 
-module.exports = { create, get, list, byCharge, update };
+function remove(store, id) {
+  return store.remove('late_fees', id);
+}
+
+module.exports = { create, get, list, byCharge, update, remove };
