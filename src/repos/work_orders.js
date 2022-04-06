@@ -19,4 +19,8 @@ function list(store) {
   return store.all('work_orders');
 }
 
-module.exports = { create, get, list };
+function byRequest(store, requestId) {
+  return store.find('work_orders', (w) => w.request_id === requestId);
+}
+
+module.exports = { create, get, list, byRequest };
