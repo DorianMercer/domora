@@ -22,4 +22,8 @@ function byCharge(store, chargeId) {
   return store.find('late_fees', (f) => f.charge_id === chargeId);
 }
 
-module.exports = { create, get, list, byCharge };
+function update(store, id, patch) {
+  return store.update('late_fees', id, patch);
+}
+
+module.exports = { create, get, list, byCharge, update };
