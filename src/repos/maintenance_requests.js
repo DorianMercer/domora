@@ -21,4 +21,8 @@ function list(store) {
   return store.all('maintenance_requests');
 }
 
-module.exports = { create, get, list };
+function byUnit(store, unitId) {
+  return store.find('maintenance_requests', (r) => r.unit_id === unitId);
+}
+
+module.exports = { create, get, list, byUnit };
