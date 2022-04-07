@@ -25,4 +25,8 @@ function byUnit(store, unitId) {
   return store.find('maintenance_requests', (r) => r.unit_id === unitId);
 }
 
-module.exports = { create, get, list, byUnit };
+function open(store, orgId) {
+  return store.find('maintenance_requests', (r) => r.status !== 'closed');
+}
+
+module.exports = { create, get, list, byUnit, open };
