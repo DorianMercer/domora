@@ -23,4 +23,8 @@ function byRequest(store, requestId) {
   return store.find('work_orders', (w) => w.request_id === requestId);
 }
 
-module.exports = { create, get, list, byRequest };
+function update(store, id, patch) {
+  return store.update('work_orders', id, patch);
+}
+
+module.exports = { create, get, list, byRequest, update };
