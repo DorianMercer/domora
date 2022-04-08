@@ -29,4 +29,8 @@ function open(store, orgId) {
   return store.find('maintenance_requests', (r) => r.status !== 'closed');
 }
 
-module.exports = { create, get, list, byUnit, open };
+function update(store, id, patch) {
+  return store.update('maintenance_requests', id, patch);
+}
+
+module.exports = { create, get, list, byUnit, open, update };
