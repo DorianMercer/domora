@@ -19,4 +19,8 @@ function list(store) {
   return store.all('inspections');
 }
 
-module.exports = { create, get, list };
+function byUnit(store, unitId) {
+  return store.find('inspections', (i) => i.unit_id === unitId);
+}
+
+module.exports = { create, get, list, byUnit };
