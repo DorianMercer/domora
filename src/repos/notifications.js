@@ -19,4 +19,8 @@ function list(store) {
   return store.all('notifications');
 }
 
-module.exports = { create, get, list };
+function byTenant(store, tenantId) {
+  return store.find('notifications', (n) => n.tenant_id === tenantId);
+}
+
+module.exports = { create, get, list, byTenant };
