@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('notifications', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('notifications');
+}
+
+module.exports = { create, get, list };
