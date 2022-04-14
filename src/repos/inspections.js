@@ -23,4 +23,8 @@ function byUnit(store, unitId) {
   return store.find('inspections', (i) => i.unit_id === unitId);
 }
 
-module.exports = { create, get, list, byUnit };
+function update(store, id, patch) {
+  return store.update('inspections', id, patch);
+}
+
+module.exports = { create, get, list, byUnit, update };
