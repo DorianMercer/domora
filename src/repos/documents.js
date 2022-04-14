@@ -18,4 +18,8 @@ function list(store) {
   return store.all('documents');
 }
 
-module.exports = { create, get, list };
+function byLease(store, leaseId) {
+  return store.find('documents', (d) => d.lease_id === leaseId);
+}
+
+module.exports = { create, get, list, byLease };
