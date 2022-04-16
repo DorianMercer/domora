@@ -23,4 +23,8 @@ function byTenant(store, tenantId) {
   return store.find('notifications', (n) => n.tenant_id === tenantId);
 }
 
-module.exports = { create, get, list, byTenant };
+function update(store, id, patch) {
+  return store.update('notifications', id, patch);
+}
+
+module.exports = { create, get, list, byTenant, update };
