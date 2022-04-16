@@ -22,4 +22,8 @@ function byLease(store, leaseId) {
   return store.find('documents', (d) => d.lease_id === leaseId);
 }
 
-module.exports = { create, get, list, byLease };
+function update(store, id, patch) {
+  return store.update('documents', id, patch);
+}
+
+module.exports = { create, get, list, byLease, update };
