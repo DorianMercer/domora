@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('notifications', id, patch);
 }
 
-module.exports = { create, get, list, byTenant, update };
+function remove(store, id) {
+  return store.remove('notifications', id);
+}
+
+module.exports = { create, get, list, byTenant, update, remove };
