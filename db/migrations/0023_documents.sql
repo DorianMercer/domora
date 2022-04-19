@@ -1,0 +1,6 @@
+CREATE TABLE documents (
+  id BIGSERIAL PRIMARY KEY,
+  lease_id BIGINT NOT NULL REFERENCES leases(id),
+  kind TEXT NOT NULL,
+  name TEXT NOT NULL
+);
