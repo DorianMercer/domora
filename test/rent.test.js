@@ -1,0 +1,11 @@
+'use strict';
+const { Store } = require('../src/store');
+const charges = require('../src/repos/charges');
+const { prorate, balance, daysInMonth, postRent } = require('../src/services/rent');
+const store = new Store();
+check(daysInMonth(2022, 6) === 30, 'June has 30 days');
+check(prorate(150000, 16, 30) === 75000, 'move-in on the 16th of a 30-day month = half rent');
+check(prorate(150000, 1, 30) === 150000, 'move-in on the 1st = full rent');
+postRent(store, 7, 150000, '2022-06-01');
+postRent(store, 7, 150000, '2022-07-01');
+check(balance(store, 7) === 300000, 'balance sums outstanding charges');
