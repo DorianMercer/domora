@@ -1,0 +1,12 @@
+'use strict';
+const { Store } = require('../src/store');
+const charges = require('../src/repos/charges');
+const lateFees = require('../src/repos/late_fees');
+const { assess, daysLate } = require('../src/services/latefees');
+const store = new Store();
+const c = charges.create(store, { lease_id: 1, kind: 'rent', amount_cents: 100000, due_on: '2022-06-01', paid_cents: 0 });
+check(daysLate('2022-06-01', '2022-06-10') === 9, 'nine days late');
+check(assess(store, c, '2022-06-03') === null, 'within grace: no fee');
+const fee = assess(store, c, '2022-06-10');
+check(fee && fee.amount_cents === 5000, '5% of 100000 = 5000');
+check(assess(store, c, '2022-06-20') === null, 'idempotent: only one late fee');
