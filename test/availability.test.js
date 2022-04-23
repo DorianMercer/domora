@@ -1,0 +1,15 @@
+'use strict';
+const { Store } = require('../src/store');
+const portfolios = require('../src/repos/portfolios');
+const properties = require('../src/repos/properties');
+const units = require('../src/repos/units');
+const { vacant, occupancy } = require('../src/services/availability');
+const store = new Store();
+const pf = portfolios.create(store, { org_id: 1, name: 'West', region: 'CA' });
+const prop = properties.create(store, { portfolio_id: pf.id, name: 'Maple', address: '1 Maple', city: 'LA', kind: 'multifamily', unit_count: 4 });
+units.create(store, { property_id: prop.id, label: '101', beds: 1, baths: 1, market_rent_cents: 150000, status: 'occupied' });
+units.create(store, { property_id: prop.id, label: '102', beds: 2, baths: 1, market_rent_cents: 200000, status: 'occupied' });
+units.create(store, { property_id: prop.id, label: '103', beds: 1, baths: 1, market_rent_cents: 150000, status: 'occupied' });
+units.create(store, { property_id: prop.id, label: '104', beds: 2, baths: 2, market_rent_cents: 250000, status: 'vacant' });
+check(vacant(store, prop.id).length === 1, 'one vacant unit');
+check(occupancy(store, pf.id) === 75, 'occupancy is 3 of 4 = 75%');
