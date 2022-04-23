@@ -1,0 +1,14 @@
+'use strict';
+const { Store } = require('../src/store');
+const applications = require('../src/repos/applications');
+const { decide } = require('../src/services/screening');
+const store = new Store();
+const unit = { market_rent_cents: 200000 };
+const app1 = applications.create(store, { unit_id: 1, applicant_id: 1, status: 'submitted', submitted_on: '2022-06-01' });
+const r1 = decide(store, app1, { monthly_income_cents: 700000 }, unit, 720, 640);
+check(r1.decision === 'approved', 'income 3.5x rent + good credit -> approved');
+const app2 = applications.create(store, { unit_id: 1, applicant_id: 2, status: 'submitted', submitted_on: '2022-06-02' });
+const r2 = decide(store, app2, { monthly_income_cents: 500000 }, unit, 720, 640);
+check(r2.decision === 'declined', 'income under 3x rent -> declined');
+const app3 = applications.create(store, { unit_id: 1, applicant_id: 3, status: 'submitted', submitted_on: '2022-06-03' });
+check(decide(store, app3, { monthly_income_cents: 900000 }, unit, 600, 640).decision === 'declined', 'low credit -> declined');
