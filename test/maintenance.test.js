@@ -1,0 +1,11 @@
+'use strict';
+const { Store } = require('../src/store');
+const requests = require('../src/repos/maintenance_requests');
+const { dispatch, complete, slaHours } = require('../src/services/maintenance');
+const store = new Store();
+check(slaHours('emergency') === 4, 'emergency SLA is 4h');
+const req = requests.create(store, { unit_id: 1, tenant_id: 1, category: 'plumbing', priority: 'high', status: 'open', opened_on: '2022-06-01' });
+const wo = dispatch(store, req, 9);
+check(requests.get(store, req.id).status === 'in_progress', 'request goes in progress on dispatch');
+complete(store, wo, 12500);
+check(requests.get(store, req.id).status === 'closed', 'request closed on completion');
